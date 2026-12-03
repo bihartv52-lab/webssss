@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Riddhu — Night Sky Home + Scroll-Driven Heart & Infinity Story
+   Smooth native scroll, zero lag, pure black sky aesthetic.
+   ========================================================================== */
+
+:root {
+  --bg-black: #000000;
+  --diamond-white: #ffffff;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--bg-black);
+  color: var(--diamond-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) #000000;
+}
+
+body::-webkit-scrollbar {
+  width: 6px;
+}
+
+body::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+/* Fixed night-sky diamond canvas */
+#droneCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 1;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/* Scrollable story runway */
+.story-track {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.story-chapter {
+  position: relative;
+  width: 100%;
+  height: 135vh;
+}
+
+.story-chapter:last-child {
+  height: 105vh;
+}
+
+/* Chapter captions */
+.chapter-caption {
+  position: fixed;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  max-width: min(86vw, 440px);
+  will-change: opacity, transform;
+}
+
+.chapter-caption.pos-bottom-left {
+  left: clamp(24px, 5.5vw, 76px);
+  bottom: clamp(32px, 7vh, 72px);
+  text-align: left;
+}
+
+.chapter-caption.pos-bottom-center {
+  left: 50%;
+  bottom: clamp(34px, 7.5vh, 76px);
+  text-align: center;
+  max-width: min(88vw, 560px);
+}
+
+.chapter-caption.pos-side-left {
+  left: clamp(28px, 6vw, 88px);
+  top: 50%;
+  text-align: left;
+  max-width: min(36vw, 400px);
+}
+
+.chapter-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(219, 234, 254, 0.72);
+  margin-bottom: 10px;
+}
+
+.chapter-eyebrow::before {
+  content: "✦";
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+}
+
+.chapter-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  background: linear-gradient(
+    115deg,
+    #cbd5e1 0%,
+    #ffffff 32%,
+    #e0f2fe 52%,
+    #94a3b8 80%,
+    #ffffff 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.22));
+  animation: diamondSweep 6s linear infinite;
+}
+
+.chapter-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.55vw, 1.32rem);
+  line-height: 1.55;
+  color: rgba(226, 232, 240, 0.86);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95);
+}
+
+@media (max-width: 820px) {
+  .chapter-caption.pos-side-left {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: clamp(28px, 6.5vh, 56px);
+    max-width: 88vw;
+    text-align: center;
+  }
+}
+
+/* Minimal diamond chapter progress dots on far right */
+.chapter-rail {
+  position: fixed;
+  right: clamp(14px, 2.2vw, 28px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.chapter-rail.is-visible {
+  opacity: 0.55;
+}
+
+.chapter-rail:hover {
+  opacity: 1;
+}
+
+.rail-dot {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.rail-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rail-dot.is-active::before {
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: rotate(45deg) scale(1.25);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+.rail-dot:hover::before {
+  border-color: #ffffff;
+}
+
+/* Gentle scroll prompt */
+.scroll-cue {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate3d(-50%, 10px, 0);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.scroll-cue.is-visible {
+  opacity: 0.78;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+  transform: translate3d(-50%, 10px, 0);
+}
+
+.cue-text {
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(219, 234, 254, 0.78);
+}
+
+.cue-arrow {
+  font-size: 0.95rem;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+  animation: floatDown 2s ease-in-out infinite;
+}
+
+@keyframes floatDown {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+@keyframes diamondSweep {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riddhu — A Diamond Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fixed full-screen night sky canvas (stars, half moon, couple & diamond story) -->
+  <canvas id="droneCanvas" aria-label="Interactive diamond night-sky story"></canvas>
+
+  <!-- Minimal diamond chapter rail on the right edge -->
+  <nav id="chapterRail" class="chapter-rail" aria-label="Story chapters"></nav>
+
+  <!-- Gentle scroll cue after 5s sky intro & portrait formation complete -->
+  <div id="scrollCue" class="scroll-cue" aria-hidden="true">
+    <span class="cue-text">Scroll to unfold the story</span>
+    <span class="cue-arrow">↓</span>
+  </div>
+
+  <!-- Scrollable story runway -->
+  <main id="storyTrack" class="story-track"></main>
+
+  <!-- Embedded portrait image data (safe offline / file:// without CORS errors) -->
+  <script src="portrait-data.js"></script>
+  <!-- Fast 60 FPS story engine -->
+  <script src="app.js"></script>
+</body>
+</html>
